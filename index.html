@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TipsVault — Tips & Formulas</title>
+  <style>
+    :root {
+      --bg: #121214;
+      --surface: #1b1b1f;
+      --surface-2: #24242a;
+      --border: #32323a;
+      --text: #ececf1;
+      --muted: #9a9aa6;
+      --accent: #e09f3e;
+      --accent-dim: rgba(224, 159, 62, 0.14);
+      --formula-accent: #5fa8d3;
+      --formula-dim: rgba(95, 168, 211, 0.14);
+      --green: #4caf50;
+      --yellow: #f4c430;
+      --red: #e05252;
+      --radius: 10px;
+    }
+
+    body.mode-formulas {
+      --accent: var(--formula-accent);
+      --accent-dim: var(--formula-dim);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 84px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(18, 18, 20, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand { font-size: 1.05rem; font-weight: 700; letter-spacing: 0.2px; }
+    .brand span { color: var(--accent); }
+    .header-actions { display: flex; gap: 6px; }
+
+    button {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    button:hover { border-color: var(--accent); }
+    button:disabled { opacity: 0.35; cursor: default; border-color: var(--border); }
+    .btn-primary {
+      background: var(--accent);
+      color: #101214;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-danger { color: #ff7b7b; border-color: rgba(224, 82, 82, 0.4); }
+    .btn-icon { padding: 4px 8px; font-size: 0.78rem; }
+
+    /* Mode Switcher */
+    .mode-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      justify-content: center;
+    }
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      width: min(100%, 420px);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    .mode-btn.active {
+      background: var(--accent);
+      color: #101214;
+    }
+
+    .sync-bar {
+      padding: 6px 16px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      background: #16161a;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .sync-dot {
+      display: inline-block;
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      margin-right: 6px;
+      background: var(--muted);
+    }
+    .sync-dot.ok { background: var(--green); }
+    .sync-dot.busy { background: var(--yellow); }
+    .sync-dot.err { background: var(--red); }
+
+    .controls {
+      padding: 12px 16px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .search-row { display: flex; gap: 8px; }
+    input[type="text"], input[type="password"], textarea, select {
+      width: 100%;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .section-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .section-tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .tab.active {
+      background: var(--accent-dim);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 6px 16px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .chapter-block {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .chapter-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      gap: 8px;
+    }
+    .chapter-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: 0.2px;
+    }
+    .chapter-meta { font-size: 0.75rem; color: var(--muted); margin-left: 6px; font-weight: 400; }
+    .chapter-controls { display: flex; gap: 4px; align-items: center; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .badge {
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .conf-dot {
+      width: 11px; height: 11px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: none;
+      padding: 0;
+    }
+    .conf-red { background: var(--red); }
+    .conf-yellow { background: var(--yellow); }
+    .conf-green { background: var(--green); }
+
+    .card-title { font-weight: 600; font-size: 0.95rem; }
+    .card-body { font-size: 0.88rem; color: #dcdce3; white-space: pre-wrap; }
+    .formula-box {
+      background: #13151a;
+      border: 1px dashed var(--border);
+      border-radius: 7px;
+      padding: 9px 11px;
+      font-family: "Cambria Math", "Courier New", monospace;
+      font-size: 0.98rem;
+      color: #a9d6f5;
+      white-space: pre-wrap;
+    }
+    .trap-box {
+      font-size: 0.81rem;
+      color: #f2a0a0;
+      background: rgba(224, 82, 82, 0.08);
+      border-left: 3px solid var(--red);
+      padding: 6px 9px;
+      border-radius: 4px;
+    }
+    .card-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+    }
+    .move-group, .edit-group { display: flex; gap: 5px; }
+
+    .fab {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.45);
+      z-index: 25;
+      font-size: 0.9rem;
+    }
+
+    dialog {
+      margin: auto;
+      width: min(92vw, 480px);
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    dialog::backdrop { background: rgba(0, 0, 0, 0.65); }
+    .modal-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 12px; }
+    .field { margin-bottom: 10px; }
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 36px 12px;
+      font-size: 0.9rem;
+    }
+    .hint { font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">Tips<span>Vault</span></div>
+    <div class="header-actions">
+      <button id="drillBtn" title="Random 5 from current mode">Drill 5</button>
+      <button id="syncBtn" title="Pull from GitHub">Sync</button>
+      <button id="settingsBtn" title="GitHub Settings">Settings</button>
+    </div>
+  </header>
+
+  <div class="mode-bar">
+    <div class="mode-switch">
+      <button class="mode-btn active" id="modeTipsBtn">Tips & Tricks</button>
+      <button class="mode-btn" id="modeFormulasBtn">Formulas</button>
+    </div>
+  </div>
+
+  <div class="sync-bar">
+    <div><span id="syncDot" class="sync-dot"></span><span id="syncStatus">Local mode (configure GitHub in Settings)</span></div>
+    <div id="countLabel">0 items</div>
+  </div>
+
+  <div class="controls">
+    <div class="search-row">
+      <input type="text" id="searchInput" placeholder="Search tips, tricks, traps..." />
+      <select id="confFilter" style="width: auto;">
+        <option value="all">All</option>
+        <option value="red">Red</option>
+        <option value="yellow">Yellow</option>
+        <option value="green">Green</option>
+      </select>
+    </div>
+    <div class="section-tabs" id="sectionTabs"></div>
+  </div>
+
+  <main id="cardsContainer"></main>
+
+  <button class="btn-primary fab" id="addBtn">+ Add Tip</button>
+
+  <!-- Add/Edit Item Modal -->
+  <dialog id="itemModal">
+    <div class="modal-title" id="itemModalTitle">Add Item</div>
+    <form id="itemForm">
+      <input type="hidden" id="editSection" />
+      <input type="hidden" id="editId" />
+
+      <div class="field" style="display:flex; gap:8px;">
+        <div style="flex:1;">
+          <label>Section</label>
+          <select id="itemSection"></select>
+        </div>
+        <div style="flex:1;">
+          <label>Chapter (group)</label>
+          <input type="text" id="itemChapter" list="chapterSuggestions" placeholder="e.g., Algebra" required />
+          <datalist id="chapterSuggestions"></datalist>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Confidence</label>
+        <select id="itemConf">
+          <option value="red">Red (Needs drill)</option>
+          <option value="yellow">Yellow (Shaky)</option>
+          <option value="green">Green (Solid)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Topic / Title</label>
+        <input type="text" id="itemTopic" placeholder="e.g., x + 1/x = √3 shortcut" required />
+      </div>
+
+      <div class="field" id="formulaFieldWrap">
+        <label>Formula</label>
+        <textarea id="itemFormula" rows="3" placeholder="e.g., (a + b)² = a² + 2ab + b²"></textarea>
+      </div>
+
+      <div class="field">
+        <label id="ruleLabel">Statement / Trick</label>
+        <textarea id="itemRule" rows="3" placeholder="Plain-language rule, condition, or note..."></textarea>
+      </div>
+
+      <div class="field">
+        <label>Trap / Don't confuse with (optional)</label>
+        <input type="text" id="itemTrap" placeholder="What costs you -0.25?" />
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" id="cancelItemBtn">Cancel</button>
+        <button type="submit" class="btn-primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- New Section Modal -->
+  <dialog id="sectionModal">
+    <div class="modal-title" id="sectionModalTitle">New Section</div>
+    <div class="field">
+      <label>Section Name (JSON key)</label>
+      <input type="text" id="newSectionName" placeholder="e.g., Quantitative Aptitude" />
+    </div>
+    <div class="modal-actions">
+      <button type="button" id="cancelSectionBtn">Cancel</button>
+      <button type="button" class="btn-primary" id="saveSectionBtn">Create</button>
+    </div>
+  </dialog>
+
+  <!-- GitHub Settings Modal -->
+  <dialog id="settingsModal">
+    <div class="modal-title">GitHub Direct Sync</div>
+    <div class="field">
+      <label>GitHub Username / Owner</label>
+      <input type="text" id="ghOwner" placeholder="e.g., your-username" />
+    </div>
+    <div class="field">
+      <label>Repository Name</label>
+      <input type="text" id="ghRepo" placeholder="e.g., study-vault" />
+    </div>
+    <div class="field">
+      <label>File Path</label>
+      <input type="text" id="ghPath" value="tips_data.json" />
+    </div>
+    <div class="field">
+      <label>Fine-grained Personal Access Token</label>
+      <input type="password" id="ghToken" placeholder="github_pat_..." />
+      <div class="hint">Stored only in this browser's localStorage. Needs Contents: Read & write on that single repo.</div>
+    </div>
+    <div class="modal-actions">
+      <button type="button" id="cancelSettingsBtn">Close</button>
+      <button type="button" id="pullBtn">Pull Now</button>
+      <button type="button" class="btn-primary" id="saveSettingsBtn">Save & Connect</button>
+    </div>
+  </dialog>
+
+  <script>
+    const DEFAULT_DATA = {
+      tips: {
+        "Maths": [
+          {
+            id: "tip_alg_1",
+            chapter: "Algebra",
+            topic: "x + 1/x = √3 power-6 rule",
+            rule: "If x + 1/x = √3, then x⁶ = -1 (so x⁶ + 1 = 0). Pairs of terms whose powers differ by 6 cancel to 0.",
+            trap: "If x + 1/x = 1, then x³ = -1 (not x⁶).",
+            conf: "yellow"
+          },
+          {
+            id: "tip_ratio_1",
+            chapter: "Ratio & Proportion",
+            topic: "Denominator vs Coefficient",
+            rule: "When numbers are already underneath the variables (x/3 = y/4 = z/7), read the denominators directly as the ratio. Only divide by the LCM when numbers are multiplied in front (3x = 4y = 7z).",
+            trap: "Don't divide by LCM when it's already in fraction form.",
+            conf: "green"
+          }
+        ],
+        "Assam GK": [
+          {
+            id: "tip_gk_1",
+            chapter: "Literature & Authors",
+            topic: "Ranju Hazarika",
+            rule: "Real name of crime thriller writer Ranju Hazarika is Kumud Chandra Hazarika.",
+            trap: "",
+            conf: "yellow"
+          }
+        ],
+        "Reasoning": [],
+        "English": []
+      },
+      formulas: {
+        "Maths": [
+          {
+            id: "frm_mat_1",
+            chapter: "Matrices",
+            topic: "2×2 Determinant",
+            formula: "|A| = ad - bc   for A = [[a, b], [c, d]]",
+            rule: "Matrix is invertible only when |A| ≠ 0.",
+            trap: "Swap a, d and negate b, c for adj(A).",
+            conf: "yellow"
+          },
+          {
+            id: "frm_sici_1",
+            chapter: "SI & CI",
+            topic: "Simple Interest rate",
+            formula: "SI = (P × R × T) / 100",
+            rule: "If money doubles in T years at SI, then R = 100 / T.",
+            trap: "For CI doubling, use (1 + R/100)ᵀ = 2.",
+            conf: "green"
+          }
+        ]
+      }
+    };
+
+    const LS_DATA = "tipsvault_data_v2";
+    const LS_GH = "tipsvault_gh_v1";
+
+    let data = JSON.parse(localStorage.getItem(LS_DATA)) || DEFAULT_DATA;
+    // Normalize if loading an older v1 flat structure
+    if (!data.tips || !data.formulas) {
+      data = { tips: {}, formulas: {} };
+    }
+
+    let currentMode = "tips"; // "tips" | "formulas"
+    let activeSection = "ALL";
+    let drillIds = null;
+    let currentSha = null;
+
+    const $ = id => document.getElementById(id);
+    const modeBucket = () => data[currentMode];
+
+    function setStatus(msg, state = "") {
+      $("syncStatus").textContent = msg;
+      $("syncDot").className = "sync-dot" + (state ? " " + state : "");
+    }
+
+    function saveLocal() {
+      localStorage.setItem(LS_DATA, JSON.stringify(data));
+    }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = "";
+      bytes.forEach(b => bin += String.fromCharCode(b));
+      return btoa(bin);
+    }
+
+    function base64ToUtf8(b64) {
+      const bin = atob(b64.replace(/\s/g, ""));
+      const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+      return new TextDecoder().decode(bytes);
+    }
+
+    function getGhConfig() {
+      return JSON.parse(localStorage.getItem(LS_GH) || "{}");
+    }
+
+    function ghUrl(cfg) {
+      return `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${cfg.path || "tips_data.json"}`;
+    }
+
+    async function pullFromGitHub() {
+      const cfg = getGhConfig();
+      if (!cfg.owner || !cfg.repo || !cfg.token) {
+        setStatus("Local mode (configure GitHub in Settings)");
+        return;
+      }
+      setStatus("Pulling from GitHub...", "busy");
+      try {
+        const res = await fetch(ghUrl(cfg), {
+          headers: { Authorization: `Bearer ${cfg.token}`, Accept: "application/vnd.github+json" }
+        });
+        if (res.status === 404) {
+          currentSha = null;
+          setStatus("File not in repo yet — will create on first save", "ok");
+          return;
+        }
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        currentSha = json.sha;
+        const parsed = JSON.parse(base64ToUtf8(json.content));
+        if (parsed.tips && parsed.formulas) data = parsed;
+        saveLocal();
+        render();
+        setStatus("Synced with GitHub", "ok");
+      } catch (e) {
+        setStatus(`Pull failed: ${e.message}`, "err");
+      }
+    }
+
+    async function pushToGitHub() {
+      saveLocal();
+      const cfg = getGhConfig();
+      if (!cfg.owner || !cfg.repo || !cfg.token) {
+        setStatus("Saved locally (GitHub not configured)");
+        return;
+      }
+      setStatus("Saving to GitHub...", "busy");
+      try {
+        const body = {
+          message: `Update ${cfg.path || "tips_data.json"}`,
+          content: utf8ToBase64(JSON.stringify(data, null, 2))
+        };
+        if (currentSha) body.sha = currentSha;
+
+        const res = await fetch(ghUrl(cfg), {
+          method: "PUT",
+          headers: {
+            Authorization: `Bearer ${cfg.token}`,
+            Accept: "application/vnd.github+json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(body)
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        currentSha = json.content.sha;
+        setStatus("Saved to GitHub ✓", "ok");
+      } catch (e) {
+        setStatus(`Save failed: ${e.message} (saved locally)`, "err");
+      }
+    }
+
+    function allItemsInMode() {
+      const list = [];
+      const bucket = modeBucket();
+      for (const [section, items] of Object.entries(bucket)) {
+        (items || []).forEach(item => list.push({ ...item, section }));
+      }
+      return list;
+    }
+
+    function switchMode(mode) {
+      currentMode = mode;
+      activeSection = "ALL";
+      drillIds = null;
+      document.body.classList.toggle("mode-formulas", mode === "formulas");
+      $("modeTipsBtn").classList.toggle("active", mode === "tips");
+      $("modeFormulasBtn").classList.toggle("active", mode === "formulas");
+      $("addBtn").textContent = mode === "formulas" ? "+ Add Formula" : "+ Add Tip";
+      $("searchInput").placeholder = mode === "formulas" ? "Search formulas, chapters..." : "Search tips, tricks, traps...";
+      render();
+    }
+
+    function renderTabs() {
+      const container = $("sectionTabs");
+      container.innerHTML = "";
+      const bucket = modeBucket();
+
+      const addTab = (label, key) => {
+        const btn = document.createElement("button");
+        btn.className = "tab" + (activeSection === key && !drillIds ? " active" : "");
+        btn.textContent = label;
+        btn.onclick = () => { drillIds = null; activeSection = key; render(); };
+        container.appendChild(btn);
+      };
+
+      addTab("All", "ALL");
+      Object.keys(bucket).forEach(sec => addTab(sec, sec));
+
+      const plus = document.createElement("button");
+      plus.className = "tab";
+      plus.textContent = "+ Section";
+      plus.onclick = () => {
+        $("sectionModalTitle").textContent = currentMode === "formulas" ? "New Formula Section" : "New Tip Section";
+        $("newSectionName").value = "";
+        $("sectionModal").showModal();
+      };
+      container.appendChild(plus);
+    }
+
+    function moveCardWithinChapter(section, id, dir) {
+      const arr = modeBucket()[section];
+      if (!arr) return;
+      const idx = arr.findIndex(i => i.id === id);
+      if (idx === -1) return;
+      const ch = arr[idx].chapter || "General";
+
+      let targetIdx = idx + dir;
+      while (targetIdx >= 0 && targetIdx < arr.length) {
+        if ((arr[targetIdx].chapter || "General") === ch) {
+          [arr[idx], arr[targetIdx]] = [arr[targetIdx], arr[idx]];
+          renderCards();
+          pushToGitHub();
+          return;
+        }
+        targetIdx += dir;
+      }
+    }
+
+    function moveChapterGroup(section, chapterName, dir) {
+      const arr = modeBucket()[section];
+      if (!arr) return;
+
+      const order = [];
+      const groups = {};
+      arr.forEach(item => {
+        const ch = item.chapter || "General";
+        if (!groups[ch]) { groups[ch] = []; order.push(ch); }
+        groups[ch].push(item);
+      });
+
+      const idx = order.indexOf(chapterName);
+      const targetIdx = idx + dir;
+      if (idx === -1 || targetIdx < 0 || targetIdx >= order.length) return;
+
+      [order[idx], order[targetIdx]] = [order[targetIdx], order[idx]];
+      modeBucket()[section] = order.flatMap(ch => groups[ch]);
+      renderCards();
+      pushToGitHub();
+    }
+
+    function renderCards() {
+      const q = $("searchInput").value.trim().toLowerCase();
+      const cf = $("confFilter").value;
+      const items = allItemsInMode().filter(item => {
+        if (drillIds && !drillIds.includes(item.id)) return false;
+        if (!drillIds && activeSection !== "ALL" && item.section !== activeSection) return false;
+        if (cf !== "all" && item.conf !== cf) return false;
+        if (q) {
+          const hay = `${item.section} ${item.chapter || ""} ${item.topic} ${item.rule || ""} ${item.formula || ""} ${item.trap || ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const total = allItemsInMode().length;
+      $("countLabel").textContent = `${total} ${currentMode === "formulas" ? "formula" : "tip"}${total === 1 ? "" : "s"}`;
+      const container = $("cardsContainer");
+      container.innerHTML = "";
+
+      if (items.length === 0) {
+        container.innerHTML = `<div class="empty">Nothing here yet in ${currentMode === "formulas" ? "Formulas" : "Tips"}.</div>`;
+        return;
+      }
+
+      const chapterOrder = [];
+      const groups = {};
+      items.forEach(item => {
+        const ch = item.chapter || "General";
+        const key = `${item.section}|||${ch}`;
+        if (!groups[key]) {
+          groups[key] = { section: item.section, chapter: ch, items: [] };
+          chapterOrder.push(key);
+        }
+        groups[key].items.push(item);
+      });
+
+      const canReorder = !q && cf === "all" && !drillIds;
+
+      chapterOrder.forEach((key, gIdx) => {
+        const group = groups[key];
+        const block = document.createElement("div");
+        block.className = "chapter-block";
+
+        const chHead = document.createElement("div");
+        chHead.className = "chapter-header";
+        chHead.innerHTML = `<div class="chapter-title">${group.chapter}<span class="chapter-meta">${activeSection === "ALL" ? group.section + " • " : ""}${group.items.length}</span></div>`;
+
+        const chBtns = document.createElement("div");
+        chBtns.className = "chapter-controls";
+
+        // Cross-mode jump button (shows only when matching section + chapter exist in the other mode)
+        const otherMode = currentMode === "tips" ? "formulas" : "tips";
+        const hasMatch = (data[otherMode]?.[group.section] || [])
+          .some(i => (i.chapter || "General").toLowerCase() === group.chapter.toLowerCase());
+
+        if (hasMatch) {
+          const jumpBtn = document.createElement("button");
+          jumpBtn.className = "btn-icon";
+          jumpBtn.style.color = otherMode === "formulas" ? "var(--formula-accent)" : "var(--accent)";
+          jumpBtn.textContent = otherMode === "formulas" ? "Formulas →" : "Tips →";
+          jumpBtn.onclick = () => {
+            switchMode(otherMode);
+            activeSection = group.section;
+            $("searchInput").value = group.chapter;
+            render();
+          };
+          chBtns.appendChild(jumpBtn);
+        }
+
+        if (canReorder && activeSection !== "ALL") {
+          const up = document.createElement("button");
+          up.className = "btn-icon"; up.textContent = "↑ Ch"; up.disabled = gIdx === 0;
+          up.onclick = () => moveChapterGroup(group.section, group.chapter, -1);
+          const dn = document.createElement("button");
+          dn.className = "btn-icon"; dn.textContent = "↓ Ch"; dn.disabled = gIdx === chapterOrder.length - 1;
+          dn.onclick = () => moveChapterGroup(group.section, group.chapter, 1);
+          chBtns.append(up, dn);
+        }
+
+        if (chBtns.children.length > 0) chHead.appendChild(chBtns);
+        block.appendChild(chHead);
+
+        group.items.forEach((item, iIdx) => {
+          const card = document.createElement("div");
+          card.className = "card";
+
+          const top = document.createElement("div");
+          top.className = "card-top";
+          top.innerHTML = `<div class="badges"><span class="badge">${item.section}</span><span class="badge">${item.chapter || "General"}</span></div>`;
+
+          const confBtn = document.createElement("button");
+          confBtn.className = `conf-dot conf-${item.conf || "yellow"}`;
+          confBtn.title = "Tap to cycle confidence";
+          confBtn.onclick = () => cycleConf(item.section, item.id);
+          top.appendChild(confBtn);
+          card.appendChild(top);
+
+          const title = document.createElement("div");
+          title.className = "card-title";
+          title.textContent = item.topic;
+          card.appendChild(title);
+
+          if (currentMode === "formulas" && item.formula) {
+            const fbox = document.createElement("div");
+            fbox.className = "formula-box";
+            fbox.textContent = item.formula;
+            card.appendChild(fbox);
+          }
+
+          if (item.rule) {
+            const body = document.createElement("div");
+            body.className = "card-body";
+            body.textContent = item.rule;
+            card.appendChild(body);
+          }
+
+          if (item.trap) {
+            const tbox = document.createElement("div");
+            tbox.className = "trap-box";
+            tbox.textContent = `Trap: ${item.trap}`;
+            card.appendChild(tbox);
+          }
+
+          const actions = document.createElement("div");
+          actions.className = "card-actions";
+
+          const moveGroup = document.createElement("div");
+          moveGroup.className = "move-group";
+          if (canReorder && group.items.length > 1) {
+            const upBtn = document.createElement("button");
+            upBtn.className = "btn-icon"; upBtn.textContent = "↑"; upBtn.disabled = iIdx === 0;
+            upBtn.onclick = () => moveCardWithinChapter(item.section, item.id, -1);
+            const dnBtn = document.createElement("button");
+            dnBtn.className = "btn-icon"; dnBtn.textContent = "↓"; dnBtn.disabled = iIdx === group.items.length - 1;
+            dnBtn.onclick = () => moveCardWithinChapter(item.section, item.id, 1);
+            moveGroup.append(upBtn, dnBtn);
+          }
+
+          const editGroup = document.createElement("div");
+          editGroup.className = "edit-group";
+          const editBtn = document.createElement("button");
+          editBtn.className = "btn-icon"; editBtn.textContent = "Edit";
+          editBtn.onclick = () => openEdit(item);
+          const delBtn = document.createElement("button");
+          delBtn.className = "btn-icon btn-danger"; delBtn.textContent = "Delete";
+          delBtn.onclick = () => deleteItem(item.section, item.id);
+          editGroup.append(editBtn, delBtn);
+
+          actions.append(moveGroup, editGroup);
+          card.appendChild(actions);
+          block.appendChild(card);
+        });
+
+        container.appendChild(block);
+      });
+    }
+
+    function render() {
+      renderTabs();
+      renderCards();
+    }
+
+    function populateSectionAndChapters(selectedSection) {
+      const sel = $("itemSection");
+      sel.innerHTML = "";
+      const bucket = modeBucket();
+      const secs = Object.keys(bucket);
+      if (!secs.length) {
+        bucket["General"] = [];
+        secs.push("General");
+      }
+      secs.forEach(sec => {
+        const opt = document.createElement("option");
+        opt.value = sec;
+        opt.textContent = sec;
+        if (sec === selectedSection) opt.selected = true;
+        sel.appendChild(opt);
+      });
+
+      const dl = $("chapterSuggestions");
+      dl.innerHTML = "";
+      const chSet = new Set();
+      Object.values(bucket).flat().forEach(i => { if (i.chapter) chSet.add(i.chapter); });
+      chSet.forEach(ch => {
+        const opt = document.createElement("option");
+        opt.value = ch;
+        dl.appendChild(opt);
+      });
+    }
+
+    function configureModalForMode() {
+      const isF = currentMode === "formulas";
+      $("formulaFieldWrap").style.display = isF ? "block" : "none";
+      $("ruleLabel").textContent = isF ? "Condition / Note (optional)" : "Statement / Trick";
+    }
+
+    function cycleConf(section, id) {
+      const order = ["red", "yellow", "green"];
+      const item = (modeBucket()[section] || []).find(i => i.id === id);
+      if (!item) return;
+      item.conf = order[(order.indexOf(item.conf || "yellow") + 1) % 3];
+      renderCards();
+      pushToGitHub();
+    }
+
+    function openEdit(item) {
+      configureModalForMode();
+      $("itemModalTitle").textContent = currentMode === "formulas" ? "Edit Formula" : "Edit Tip";
+      $("editSection").value = item.section;
+      $("editId").value = item.id;
+      populateSectionAndChapters(item.section);
+      $("itemChapter").value = item.chapter || "General";
+      $("itemConf").value = item.conf || "yellow";
+      $("itemTopic").value = item.topic || "";
+      $("itemFormula").value = item.formula || "";
+      $("itemRule").value = item.rule || "";
+      $("itemTrap").value = item.trap || "";
+      $("itemModal").showModal();
+    }
+
+    function deleteItem(section, id) {
+      if (!confirm("Delete this item?")) return;
+      modeBucket()[section] = (modeBucket()[section] || []).filter(i => i.id !== id);
+      render();
+      pushToGitHub();
+    }
+
+    // Events
+    $("modeTipsBtn").onclick = () => switchMode("tips");
+    $("modeFormulasBtn").onclick = () => switchMode("formulas");
+    $("searchInput").oninput = renderCards;
+    $("confFilter").onchange = renderCards;
+
+    $("addBtn").onclick = () => {
+      configureModalForMode();
+      $("itemModalTitle").textContent = currentMode === "formulas" ? "Add Formula" : "Add Tip";
+      $("editSection").value = "";
+      $("editId").value = "";
+      const bucket = modeBucket();
+      const defaultSec = activeSection !== "ALL" && bucket[activeSection] ? activeSection : Object.keys(bucket)[0];
+      $("itemForm").reset();
+      populateSectionAndChapters(defaultSec);
+      $("itemModal").showModal();
+    };
+
+    $("cancelItemBtn").onclick = () => $("itemModal").close();
+
+    $("itemForm").onsubmit = e => {
+      e.preventDefault();
+      const oldSec = $("editSection").value;
+      const oldId = $("editId").value;
+      const newSec = $("itemSection").value;
+      const bucket = modeBucket();
+
+      const entry = {
+        id: oldId || `${currentMode === "formulas" ? "frm" : "tip"}_${Date.now()}`,
+        chapter: $("itemChapter").value.trim() || "General",
+        conf: $("itemConf").value,
+        topic: $("itemTopic").value.trim(),
+        rule: $("itemRule").value.trim(),
+        trap: $("itemTrap").value.trim()
+      };
+      if (currentMode === "formulas") {
+        entry.formula = $("itemFormula").value.trim();
+      }
+
+      if (!bucket[newSec]) bucket[newSec] = [];
+
+      if (oldId && oldSec === newSec) {
+        const idx = bucket[newSec].findIndex(i => i.id === oldId);
+        if (idx !== -1) bucket[newSec][idx] = entry;
+        else bucket[newSec].push(entry);
+      } else {
+        if (oldId && oldSec && bucket[oldSec]) {
+          bucket[oldSec] = bucket[oldSec].filter(i => i.id !== oldId);
+        }
+        bucket[newSec].push(entry);
+      }
+
+      $("itemModal").close();
+      render();
+      pushToGitHub();
+    };
+
+    $("cancelSectionBtn").onclick = () => $("sectionModal").close();
+    $("saveSectionBtn").onclick = () => {
+      const name = $("newSectionName").value.trim();
+      if (!name) return;
+      if (!modeBucket()[name]) modeBucket()[name] = [];
+      activeSection = name;
+      $("sectionModal").close();
+      render();
+      pushToGitHub();
+    };
+
+    $("drillBtn").onclick = () => {
+      const all = allItemsInMode();
+      if (!all.length) return;
+      drillIds = [...all].sort(() => Math.random() - 0.5).slice(0, 5).map(i => i.id);
+      render();
+    };
+
+    $("syncBtn").onclick = pullFromGitHub;
+
+    $("settingsBtn").onclick = () => {
+      const cfg = getGhConfig();
+      $("ghOwner").value = cfg.owner || "";
+      $("ghRepo").value = cfg.repo || "";
+      $("ghPath").value = cfg.path || "tips_data.json";
+      $("ghToken").value = cfg.token || "";
+      $("settingsModal").showModal();
+    };
+    $("cancelSettingsBtn").onclick = () => $("settingsModal").close();
+    $("pullBtn").onclick = () => { $("settingsModal").close(); pullFromGitHub(); };
+    $("saveSettingsBtn").onclick = () => {
+      const cfg = {
+        owner: $("ghOwner").value.trim(),
+        repo: $("ghRepo").value.trim(),
+        path: $("ghPath").value.trim() || "tips_data.json",
+        token: $("ghToken").value.trim()
+      };
+      localStorage.setItem(LS_GH, JSON.stringify(cfg));
+      $("settingsModal").close();
+      pullFromGitHub();
+    };
+
+    // Init
+    render();
+    pullFromGitHub();
+  </script>
+</body>
+</html>

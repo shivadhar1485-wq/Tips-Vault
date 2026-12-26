@@ -1,0 +1,47 @@
+{
+  "tips": {
+    "Maths": [
+      {
+        "id": "tip_alg_1",
+        "chapter": "Algebra",
+        "topic": "x + 1/x = √3 power-6 rule",
+        "rule": "If x + 1/x = √3, then x⁶ = -1 (so x⁶ + 1 = 0). Pairs of terms whose powers differ by 6 cancel to 0.",
+        "trap": "If x + 1/x = 1, then x³ = -1 (not x⁶).",
+        "conf": "yellow"
+      },
+      {
+        "id": "tip_ratio_1",
+        "chapter": "Ratio & Proportion",
+        "topic": "Denominator vs Coefficient",
+        "rule": "When numbers are already underneath the variables (x/3 = y/4 = z/7), read the denominators directly as the ratio. Only divide by the LCM when numbers are multiplied in front (3x = 4y = 7z).",
+        "trap": "Don't divide by LCM when it's already in fraction form.",
+        "conf": "green"
+      }
+    ],
+    "Assam GK": [],
+    "Reasoning": [],
+    "English": []
+  },
+  "formulas": {
+    "Maths": [
+      {
+        "id": "frm_mat_1",
+        "chapter": "Matrices",
+        "topic": "2×2 Determinant",
+        "formula": "|A| = ad - bc   for A = [[a, b], [c, d]]",
+        "rule": "Matrix is invertible only when |A| ≠ 0.",
+        "trap": "Swap a, d and negate b, c for adj(A).",
+        "conf": "yellow"
+      },
+      {
+        "id": "frm_sici_1",
+        "chapter": "SI & CI",
+        "topic": "Simple Interest rate",
+        "formula": "SI = (P × R × T) / 100",
+        "rule": "If money doubles in T years at SI, then R = 100 / T.",
+        "trap": "For CI doubling, use (1 + R/100)ᵀ = 2.",
+        "conf": "green"
+      }
+    ]
+  }
+}

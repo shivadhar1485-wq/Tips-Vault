@@ -41,6 +41,15 @@
         "rule": "If money doubles in T years at SI, then R = 100 / T.",
         "trap": "For CI doubling, use (1 + R/100)ᵀ = 2.",
         "conf": "green"
+      },
+      {
+        "id": "frm_1798324881874",
+        "chapter": "Algebra",
+        "conf": "red",
+        "topic": "(a+b)³ , a³+b³, a+b",
+        "rule": "",
+        "trap": "",
+        "formula": "(a+b)³ = a³+b³+3ab(a+b)\n       = a³+3a²b+3ab²+b³\n\na³+b³ = (a+b)³-3ab(a+b)\n      = (a+b)[(a+b)²-3ab] \n      = (a+b)(a²+b²-ab) \n\n(a+b) = a³+b³/a²+b²-ab"
       }
     ]
   }

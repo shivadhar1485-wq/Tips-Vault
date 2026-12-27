@@ -25,15 +25,6 @@
   "formulas": {
     "Maths": [
       {
-        "id": "frm_mat_1",
-        "chapter": "Matrices",
-        "topic": "2×2 Determinant",
-        "formula": "|A| = ad - bc   for A = [[a, b], [c, d]]",
-        "rule": "Matrix is invertible only when |A| ≠ 0.",
-        "trap": "Swap a, d and negate b, c for adj(A).",
-        "conf": "yellow"
-      },
-      {
         "id": "frm_1798408354098",
         "chapter": "Average",
         "conf": "red",
@@ -41,6 +32,15 @@
         "rule": "",
         "trap": "",
         "formula": "1 to n natural: $\\dfrac{n + 1}{2}$\nFirst n even: $n + 1$\nFirst n odd: $n$\nSquares ($1^2$ to $n^2$): $\\dfrac{(n + 1)(2n + 1)}{6}$\nCubes ($1^3$ to $n^3$): $\\dfrac{n(n + 1)^2}{4}$\nn consecutive from a: $a + \\dfrac{n - 1}{2}$\nn even/odd from a: $a + n - 1$"
+      },
+      {
+        "id": "frm_mat_1",
+        "chapter": "Matrices",
+        "topic": "2×2 Determinant",
+        "formula": "|A| = ad - bc   for A = [[a, b], [c, d]]",
+        "rule": "Matrix is invertible only when |A| ≠ 0.",
+        "trap": "Swap a, d and negate b, c for adj(A).",
+        "conf": "yellow"
       },
       {
         "id": "frm_sici_1",

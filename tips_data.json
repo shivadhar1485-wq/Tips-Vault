@@ -58,7 +58,7 @@
         "topic": "(a+b)², (a-b)², a²+b², a²-b²",
         "rule": "The x²+1/x²=k²-2/k²+2 for a given x+1/x or x-1/x\n\ndirectly comes from number 3",
         "trap": "",
-        "formula": "(a+b)²= a²+2ab+b²\n(a-b)²= a²-2ab+b²\na²+b²= (a+b)²-2ab or (a-b)²+2ab\na²-b²= (a+b)(a-b)"
+        "formula": "$(a+b)^2 = a^2 + 2ab + b^2$\n$(a-b)^2 = a^2 - 2ab + b^2$\n$a^2 + b^2 = (a+b)^2 - 2ab$ or $(a-b)^2 + 2ab$\n$a^2 - b^2 = (a+b)(a-b)$"
       },
       {
         "id": "frm_1798408354098",

@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TipsVault — Tips & Formulas</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <style>
     :root {
       --bg: #121214;
@@ -246,17 +249,21 @@
     .conf-green { background: var(--green); }
 
     .card-title { font-weight: 600; font-size: 0.95rem; }
-    .card-body { font-size: 0.88rem; color: #dcdce3; white-space: pre-wrap; }
+    .card-body { font-size: 0.88rem; color: #dcdce3; white-space: pre-wrap; line-height: 1.6; }
     .formula-box {
       background: #13151a;
       border: 1px dashed var(--border);
       border-radius: 7px;
-      padding: 9px 11px;
-      font-family: "Cambria Math", "Courier New", monospace;
-      font-size: 0.98rem;
+      padding: 10px 12px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.92rem;
+      line-height: 1.8;
       color: #a9d6f5;
       white-space: pre-wrap;
+      overflow-x: auto;
     }
+    .formula-box .katex { color: #a9d6f5; font-size: 1.05em; }
+    .katex-display { margin: 0.4em 0; overflow-x: auto; overflow-y: hidden; }
     .trap-box {
       font-size: 0.81rem;
       color: #f2a0a0;
@@ -391,8 +398,8 @@
       </div>
 
       <div class="field" id="formulaFieldWrap">
-        <label>Formula</label>
-        <textarea id="itemFormula" rows="3" placeholder="e.g., (a + b)² = a² + 2ab + b²"></textarea>
+        <label>Formula (wrap math in $...$ for textbook view)</label>
+        <textarea id="itemFormula" rows="3" placeholder="e.g., $\frac{n+1}{2}$"></textarea>
       </div>
 
       <div class="field">
@@ -460,15 +467,15 @@
             id: "tip_alg_1",
             chapter: "Algebra",
             topic: "x + 1/x = √3 power-6 rule",
-            rule: "If x + 1/x = √3, then x⁶ = -1 (so x⁶ + 1 = 0). Pairs of terms whose powers differ by 6 cancel to 0.",
-            trap: "If x + 1/x = 1, then x³ = -1 (not x⁶).",
+            rule: "If $x + \\frac{1}{x} = \\sqrt{3}$, then $x^6 = -1$ (so $x^6 + 1 = 0$). Pairs of terms whose powers differ by 6 cancel to 0.",
+            trap: "If $x + \\frac{1}{x} = 1$, then $x^3 = -1$ (not $x^6$).",
             conf: "yellow"
           },
           {
             id: "tip_ratio_1",
             chapter: "Ratio & Proportion",
             topic: "Denominator vs Coefficient",
-            rule: "When numbers are already underneath the variables (x/3 = y/4 = z/7), read the denominators directly as the ratio. Only divide by the LCM when numbers are multiplied in front (3x = 4y = 7z).",
+            rule: "When numbers are already underneath the variables ($\\frac{x}{3} = \\frac{y}{4} = \\frac{z}{7}$), read the denominators directly as the ratio. Only divide by the LCM when numbers are multiplied in front ($3x = 4y = 7z$).",
             trap: "Don't divide by LCM when it's already in fraction form.",
             conf: "green"
           }
@@ -492,18 +499,18 @@
             id: "frm_mat_1",
             chapter: "Matrices",
             topic: "2×2 Determinant",
-            formula: "|A| = ad - bc   for A = [[a, b], [c, d]]",
-            rule: "Matrix is invertible only when |A| ≠ 0.",
-            trap: "Swap a, d and negate b, c for adj(A).",
+            formula: "$|A| = ad - bc$ for $A = \\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}$",
+            rule: "Matrix is invertible only when $|A| \\neq 0$.",
+            trap: "Swap $a, d$ and negate $b, c$ for $\\text{adj}(A)$.",
             conf: "yellow"
           },
           {
             id: "frm_sici_1",
             chapter: "SI & CI",
             topic: "Simple Interest rate",
-            formula: "SI = (P × R × T) / 100",
-            rule: "If money doubles in T years at SI, then R = 100 / T.",
-            trap: "For CI doubling, use (1 + R/100)ᵀ = 2.",
+            formula: "$SI = \\frac{P \\times R \\times T}{100}$",
+            rule: "If money doubles in $T$ years at SI, then $R = \\frac{100}{T}$.",
+            trap: "For CI doubling, use $(1 + \\frac{R}{100})^T = 2$.",
             conf: "green"
           }
         ]
@@ -514,12 +521,11 @@
     const LS_GH = "tipsvault_gh_v1";
 
     let data = JSON.parse(localStorage.getItem(LS_DATA)) || DEFAULT_DATA;
-    // Normalize if loading an older v1 flat structure
     if (!data.tips || !data.formulas) {
       data = { tips: {}, formulas: {} };
     }
 
-    let currentMode = "tips"; // "tips" | "formulas"
+    let currentMode = "tips";
     let activeSection = "ALL";
     let drillIds = null;
     let currentSha = null;
@@ -708,6 +714,18 @@
       pushToGitHub();
     }
 
+    function renderMath(el) {
+      if (window.renderMathInElement) {
+        renderMathInElement(el, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
     function renderCards() {
       const q = $("searchInput").value.trim().toLowerCase();
       const cf = $("confFilter").value;
@@ -758,7 +776,6 @@
         const chBtns = document.createElement("div");
         chBtns.className = "chapter-controls";
 
-        // Cross-mode jump button (shows only when matching section + chapter exist in the other mode)
         const otherMode = currentMode === "tips" ? "formulas" : "tips";
         const hasMatch = (data[otherMode]?.[group.section] || [])
           .some(i => (i.chapter || "General").toLowerCase() === group.chapter.toLowerCase());
@@ -863,6 +880,8 @@
 
         container.appendChild(block);
       });
+
+      renderMath(container);
     }
 
     function render() {
@@ -1035,6 +1054,7 @@
     };
 
     // Init
+    window.addEventListener("load", () => renderMath($("cardsContainer")));
     render();
     pullFromGitHub();
   </script>

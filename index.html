@@ -161,6 +161,7 @@
       overflow-x: auto;
       padding-bottom: 4px;
       scrollbar-width: none;
+      align-items: center;
     }
     .section-tabs::-webkit-scrollbar { display: none; }
     .tab {
@@ -177,6 +178,15 @@
       border-color: var(--accent);
       color: var(--accent);
       font-weight: 600;
+    }
+    .tab-edit {
+      padding: 6px 9px;
+      font-size: 0.8rem;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      white-space: nowrap;
     }
 
     main {
@@ -257,7 +267,7 @@
       padding: 10px 12px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       font-size: 0.92rem;
-      line-height: 1.8;
+      line-height: 1.9;
       color: #a9d6f5;
       white-space: pre-wrap;
       overflow-x: auto;
@@ -316,6 +326,13 @@
       gap: 8px;
       margin-top: 14px;
     }
+    .modal-actions-split {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+    }
     .empty {
       text-align: center;
       color: var(--muted);
@@ -350,11 +367,8 @@
   <div class="controls">
     <div class="search-row">
       <input type="text" id="searchInput" placeholder="Search tips, tricks, traps..." />
-      <select id="confFilter" style="width: auto;">
-        <option value="all">All</option>
-        <option value="red">Red</option>
-        <option value="yellow">Yellow</option>
-        <option value="green">Green</option>
+      <select id="chapterFilter" style="width: auto; max-width: 145px;">
+        <option value="all">All Chapters</option>
       </select>
     </div>
     <div class="section-tabs" id="sectionTabs"></div>
@@ -398,8 +412,8 @@
       </div>
 
       <div class="field" id="formulaFieldWrap">
-        <label>Formula (wrap math in $...$ for textbook view)</label>
-        <textarea id="itemFormula" rows="3" placeholder="e.g., $\frac{n+1}{2}$"></textarea>
+        <label>Formula (wrap math in $...$ and use \dfrac for full-size fractions)</label>
+        <textarea id="itemFormula" rows="3" placeholder="e.g., $\dfrac{n+1}{2}$"></textarea>
       </div>
 
       <div class="field">
@@ -419,16 +433,21 @@
     </form>
   </dialog>
 
-  <!-- New Section Modal -->
+  <!-- New / Edit Section Modal -->
   <dialog id="sectionModal">
     <div class="modal-title" id="sectionModalTitle">New Section</div>
+    <input type="hidden" id="editingOldSection" />
     <div class="field">
       <label>Section Name (JSON key)</label>
-      <input type="text" id="newSectionName" placeholder="e.g., Quantitative Aptitude" />
+      <input type="text" id="newSectionName" placeholder="e.g., Arithmetic" />
+      <div class="hint" id="sectionHint"></div>
     </div>
-    <div class="modal-actions">
-      <button type="button" id="cancelSectionBtn">Cancel</button>
-      <button type="button" class="btn-primary" id="saveSectionBtn">Create</button>
+    <div class="modal-actions-split">
+      <button type="button" class="btn-danger" id="deleteSectionBtn" style="display:none;">Delete Section</button>
+      <div style="display:flex; gap:8px; margin-left:auto;">
+        <button type="button" id="cancelSectionBtn">Cancel</button>
+        <button type="button" class="btn-primary" id="saveSectionBtn">Create</button>
+      </div>
     </div>
   </dialog>
 
@@ -462,31 +481,23 @@
   <script>
     const DEFAULT_DATA = {
       tips: {
-        "Maths": [
-          {
-            id: "tip_alg_1",
-            chapter: "Algebra",
-            topic: "x + 1/x = √3 power-6 rule",
-            rule: "If $x + \\frac{1}{x} = \\sqrt{3}$, then $x^6 = -1$ (so $x^6 + 1 = 0$). Pairs of terms whose powers differ by 6 cancel to 0.",
-            trap: "If $x + \\frac{1}{x} = 1$, then $x^3 = -1$ (not $x^6$).",
-            conf: "yellow"
-          },
+        "Arithmetic": [
           {
             id: "tip_ratio_1",
             chapter: "Ratio & Proportion",
             topic: "Denominator vs Coefficient",
-            rule: "When numbers are already underneath the variables ($\\frac{x}{3} = \\frac{y}{4} = \\frac{z}{7}$), read the denominators directly as the ratio. Only divide by the LCM when numbers are multiplied in front ($3x = 4y = 7z$).",
+            rule: "When numbers are already underneath the variables ($\\dfrac{x}{3} = \\dfrac{y}{4} = \\dfrac{z}{7}$), read the denominators directly as the ratio. Only divide by the LCM when numbers are multiplied in front ($3x = 4y = 7z$).",
             trap: "Don't divide by LCM when it's already in fraction form.",
             conf: "green"
           }
         ],
-        "Assam GK": [
+        "Advance Maths": [
           {
-            id: "tip_gk_1",
-            chapter: "Literature & Authors",
-            topic: "Ranju Hazarika",
-            rule: "Real name of crime thriller writer Ranju Hazarika is Kumud Chandra Hazarika.",
-            trap: "",
+            id: "tip_alg_1",
+            chapter: "Algebra",
+            topic: "x + 1/x = √3 power-6 rule",
+            rule: "If $x + \\dfrac{1}{x} = \\sqrt{3}$, then $x^6 = -1$ (so $x^6 + 1 = 0$). Pairs of terms whose powers differ by 6 cancel to 0.",
+            trap: "If $x + \\dfrac{1}{x} = 1$, then $x^3 = -1$ (not $x^6$).",
             conf: "yellow"
           }
         ],
@@ -494,7 +505,18 @@
         "English": []
       },
       formulas: {
-        "Maths": [
+        "Arithmetic": [
+          {
+            id: "frm_sici_1",
+            chapter: "SI & CI",
+            topic: "Simple Interest rate",
+            formula: "$SI = \\dfrac{P \\times R \\times T}{100}$",
+            rule: "If money doubles in $T$ years at SI, then $R = \\dfrac{100}{T}$.",
+            trap: "For CI doubling, use $(1 + \\dfrac{R}{100})^T = 2$.",
+            conf: "green"
+          }
+        ],
+        "Advance Maths": [
           {
             id: "frm_mat_1",
             chapter: "Matrices",
@@ -503,15 +525,6 @@
             rule: "Matrix is invertible only when $|A| \\neq 0$.",
             trap: "Swap $a, d$ and negate $b, c$ for $\\text{adj}(A)$.",
             conf: "yellow"
-          },
-          {
-            id: "frm_sici_1",
-            chapter: "SI & CI",
-            topic: "Simple Interest rate",
-            formula: "$SI = \\frac{P \\times R \\times T}{100}$",
-            rule: "If money doubles in $T$ years at SI, then $R = \\frac{100}{T}$.",
-            trap: "For CI doubling, use $(1 + \\frac{R}{100})^T = 2$.",
-            conf: "green"
           }
         ]
       }
@@ -527,6 +540,7 @@
 
     let currentMode = "tips";
     let activeSection = "ALL";
+    let activeChapter = "all";
     let drillIds = null;
     let currentSha = null;
 
@@ -637,6 +651,7 @@
     function switchMode(mode) {
       currentMode = mode;
       activeSection = "ALL";
+      activeChapter = "all";
       drillIds = null;
       document.body.classList.toggle("mode-formulas", mode === "formulas");
       $("modeTipsBtn").classList.toggle("active", mode === "tips");
@@ -644,6 +659,26 @@
       $("addBtn").textContent = mode === "formulas" ? "+ Add Formula" : "+ Add Tip";
       $("searchInput").placeholder = mode === "formulas" ? "Search formulas, chapters..." : "Search tips, tricks, traps...";
       render();
+    }
+
+    function openSectionModal(oldName = "") {
+      $("editingOldSection").value = oldName;
+      $("newSectionName").value = oldName;
+      if (oldName) {
+        $("sectionModalTitle").textContent = "Edit Section";
+        $("saveSectionBtn").textContent = "Rename";
+        $("deleteSectionBtn").style.display = "inline-block";
+        const count = (modeBucket()[oldName] || []).length;
+        $("sectionHint").textContent = count
+          ? `Renaming keeps all ${count} item${count === 1 ? "" : "s"} in this section.`
+          : "This section is empty.";
+      } else {
+        $("sectionModalTitle").textContent = currentMode === "formulas" ? "New Formula Section" : "New Tip Section";
+        $("saveSectionBtn").textContent = "Create";
+        $("deleteSectionBtn").style.display = "none";
+        $("sectionHint").textContent = "";
+      }
+      $("sectionModal").showModal();
     }
 
     function renderTabs() {
@@ -655,22 +690,60 @@
         const btn = document.createElement("button");
         btn.className = "tab" + (activeSection === key && !drillIds ? " active" : "");
         btn.textContent = label;
-        btn.onclick = () => { drillIds = null; activeSection = key; render(); };
+        btn.onclick = () => {
+          drillIds = null;
+          activeSection = key;
+          activeChapter = "all";
+          render();
+        };
         container.appendChild(btn);
       };
 
       addTab("All", "ALL");
       Object.keys(bucket).forEach(sec => addTab(sec, sec));
 
+      if (activeSection !== "ALL" && bucket[activeSection]) {
+        const editSecBtn = document.createElement("button");
+        editSecBtn.className = "tab-edit";
+        editSecBtn.title = `Rename or delete "${activeSection}"`;
+        editSecBtn.textContent = "✎ Edit";
+        editSecBtn.onclick = () => openSectionModal(activeSection);
+        container.appendChild(editSecBtn);
+      }
+
       const plus = document.createElement("button");
       plus.className = "tab";
       plus.textContent = "+ Section";
-      plus.onclick = () => {
-        $("sectionModalTitle").textContent = currentMode === "formulas" ? "New Formula Section" : "New Tip Section";
-        $("newSectionName").value = "";
-        $("sectionModal").showModal();
-      };
+      plus.onclick = () => openSectionModal("");
       container.appendChild(plus);
+    }
+
+    function renderChapterDropdown() {
+      const sel = $("chapterFilter");
+      const bucket = modeBucket();
+      const chSet = new Set();
+
+      const items = activeSection === "ALL"
+        ? Object.values(bucket).flat()
+        : (bucket[activeSection] || []);
+
+      items.forEach(item => {
+        chSet.add(item.chapter || "General");
+      });
+
+      const chapters = [...chSet].sort((a, b) => a.localeCompare(b));
+      if (activeChapter !== "all" && !chapters.includes(activeChapter)) {
+        activeChapter = "all";
+      }
+
+      sel.innerHTML = `<option value="all">All Chapters</option>`;
+      chapters.forEach(ch => {
+        const opt = document.createElement("option");
+        opt.value = ch;
+        opt.textContent = ch;
+        if (ch === activeChapter) opt.selected = true;
+        sel.appendChild(opt);
+      });
     }
 
     function moveCardWithinChapter(section, id, dir) {
@@ -728,11 +801,11 @@
 
     function renderCards() {
       const q = $("searchInput").value.trim().toLowerCase();
-      const cf = $("confFilter").value;
+      const chFilter = activeChapter;
       const items = allItemsInMode().filter(item => {
         if (drillIds && !drillIds.includes(item.id)) return false;
         if (!drillIds && activeSection !== "ALL" && item.section !== activeSection) return false;
-        if (cf !== "all" && item.conf !== cf) return false;
+        if (chFilter !== "all" && (item.chapter || "General") !== chFilter) return false;
         if (q) {
           const hay = `${item.section} ${item.chapter || ""} ${item.topic} ${item.rule || ""} ${item.formula || ""} ${item.trap || ""}`.toLowerCase();
           if (!hay.includes(q)) return false;
@@ -762,7 +835,7 @@
         groups[key].items.push(item);
       });
 
-      const canReorder = !q && cf === "all" && !drillIds;
+      const canReorder = !q && chFilter === "all" && !drillIds;
 
       chapterOrder.forEach((key, gIdx) => {
         const group = groups[key];
@@ -788,7 +861,8 @@
           jumpBtn.onclick = () => {
             switchMode(otherMode);
             activeSection = group.section;
-            $("searchInput").value = group.chapter;
+            activeChapter = group.chapter;
+            $("searchInput").value = "";
             render();
           };
           chBtns.appendChild(jumpBtn);
@@ -886,6 +960,7 @@
 
     function render() {
       renderTabs();
+      renderChapterDropdown();
       renderCards();
     }
 
@@ -958,7 +1033,10 @@
     $("modeTipsBtn").onclick = () => switchMode("tips");
     $("modeFormulasBtn").onclick = () => switchMode("formulas");
     $("searchInput").oninput = renderCards;
-    $("confFilter").onchange = renderCards;
+    $("chapterFilter").onchange = () => {
+      activeChapter = $("chapterFilter").value;
+      renderCards();
+    };
 
     $("addBtn").onclick = () => {
       configureModalForMode();
@@ -969,6 +1047,9 @@
       const defaultSec = activeSection !== "ALL" && bucket[activeSection] ? activeSection : Object.keys(bucket)[0];
       $("itemForm").reset();
       populateSectionAndChapters(defaultSec);
+      if (activeChapter !== "all") {
+        $("itemChapter").value = activeChapter;
+      }
       $("itemModal").showModal();
     };
 
@@ -1012,11 +1093,52 @@
     };
 
     $("cancelSectionBtn").onclick = () => $("sectionModal").close();
+
     $("saveSectionBtn").onclick = () => {
-      const name = $("newSectionName").value.trim();
-      if (!name) return;
-      if (!modeBucket()[name]) modeBucket()[name] = [];
-      activeSection = name;
+      const oldName = $("editingOldSection").value;
+      const newName = $("newSectionName").value.trim();
+      if (!newName) return;
+      const bucket = modeBucket();
+
+      if (oldName) {
+        if (newName === oldName) {
+          $("sectionModal").close();
+          return;
+        }
+        if (bucket[newName]) {
+          alert(`A section named "${newName}" already exists.`);
+          return;
+        }
+        // Preserve tab order while renaming key
+        const rebuilt = {};
+        for (const [k, v] of Object.entries(bucket)) {
+          rebuilt[k === oldName ? newName : k] = v;
+        }
+        data[currentMode] = rebuilt;
+        activeSection = newName;
+      } else {
+        if (!bucket[newName]) bucket[newName] = [];
+        activeSection = newName;
+        activeChapter = "all";
+      }
+
+      $("sectionModal").close();
+      render();
+      pushToGitHub();
+    };
+
+    $("deleteSectionBtn").onclick = () => {
+      const oldName = $("editingOldSection").value;
+      if (!oldName) return;
+      const count = (modeBucket()[oldName] || []).length;
+      const msg = count > 0
+        ? `Delete section "${oldName}" and its ${count} item${count === 1 ? "" : "s"}?`
+        : `Delete empty section "${oldName}"?`;
+      if (!confirm(msg)) return;
+
+      delete modeBucket()[oldName];
+      activeSection = "ALL";
+      activeChapter = "all";
       $("sectionModal").close();
       render();
       pushToGitHub();

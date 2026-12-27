@@ -67,7 +67,7 @@
         "topic": "Formulas of average if n numbers",
         "rule": "",
         "trap": "",
-        "formula": "1 to n natural:     (n + 1) / 2\nFirst n even:       n + 1\nFirst n odd:        n\nSquares:    (n + 1)(2n + 1) / 6\n(1² to n²)\nCubes:     n(n + 1)² / 4\n(1³ to n³)  \nn consecutive from a:  a + (n - 1) / 2\nn even/odd from a:  a + n - 1"
+        "formula": "1 to n natural:     (n + 1) / 2\nFirst n even:       n + 1\nFirst n odd:        n\nSquares:    (n + 1)(2n + 1) / 6\n(1² to n²)\nCubes:                n(n + 1)² / 4\n(1³ to n³)  \nn consecutive from a:  a + (n - 1) / 2\nn even/odd from a:  a + n - 1"
       }
     ]
   }

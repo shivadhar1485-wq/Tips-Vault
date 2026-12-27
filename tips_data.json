@@ -25,15 +25,6 @@
   "formulas": {
     "Advance": [
       {
-        "id": "frm_mat_1",
-        "chapter": "Matrices",
-        "topic": "2×2 Determinant",
-        "formula": "|A| = ad - bc   for A = [[a, b], [c, d]]",
-        "rule": "Matrix is invertible only when |A| ≠ 0.",
-        "trap": "Swap a, d and negate b, c for adj(A).",
-        "conf": "yellow"
-      },
-      {
         "id": "frm_1798324881874",
         "chapter": "Algebra",
         "conf": "red",
@@ -50,6 +41,15 @@
         "rule": "The x²+1/x²=k²-2/k²+2 for a given x+1/x or x-1/x\n\ndirectly comes from number 3",
         "trap": "",
         "formula": "$(a+b)^2 = a^2 + 2ab + b^2$\n$(a-b)^2 = a^2 - 2ab + b^2$\n$a^2 + b^2 = (a+b)^2 - 2ab$ or $(a-b)^2 + 2ab$\n$a^2 - b^2 = (a+b)(a-b)$"
+      },
+      {
+        "id": "frm_mat_1",
+        "chapter": "Matrices",
+        "topic": "2×2 Determinant",
+        "formula": "|A| = ad - bc   for A = [[a, b], [c, d]]",
+        "rule": "Matrix is invertible only when |A| ≠ 0.",
+        "trap": "Swap a, d and negate b, c for adj(A).",
+        "conf": "yellow"
       }
     ],
     "Arithmetic": [

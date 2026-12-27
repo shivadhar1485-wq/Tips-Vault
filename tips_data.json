@@ -34,15 +34,6 @@
         "conf": "yellow"
       },
       {
-        "id": "frm_sici_1",
-        "chapter": "SI & CI",
-        "topic": "Simple Interest rate",
-        "formula": "SI = (P × R × T) / 100",
-        "rule": "If money doubles in T years at SI, then R = 100 / T.",
-        "trap": "For CI doubling, use (1 + R/100)ᵀ = 2.",
-        "conf": "green"
-      },
-      {
         "id": "frm_1798324881874",
         "chapter": "Algebra",
         "conf": "red",
@@ -70,6 +61,15 @@
         "rule": "",
         "trap": "",
         "formula": "1 to n natural: $\\dfrac{n + 1}{2}$\nFirst n even: $n + 1$\nFirst n odd: $n$\nSquares ($1^2$ to $n^2$): $\\dfrac{(n + 1)(2n + 1)}{6}$\nCubes ($1^3$ to $n^3$): $\\dfrac{n(n + 1)^2}{4}$\nn consecutive from a: $a + \\dfrac{n - 1}{2}$\nn even/odd from a: $a + n - 1$"
+      },
+      {
+        "id": "frm_sici_1",
+        "chapter": "SI & CI",
+        "conf": "green",
+        "topic": "Simple Interest rate",
+        "rule": "If money doubles in T years at SI, then R = 100 / T.",
+        "trap": "For CI doubling, use (1 + R/100)ᵀ = 2.",
+        "formula": "SI = (P × R × T) / 100"
       }
     ]
   }

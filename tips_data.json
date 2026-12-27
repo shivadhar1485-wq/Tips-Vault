@@ -25,15 +25,6 @@
   "formulas": {
     "Maths": [
       {
-        "id": "frm_mat_1",
-        "chapter": "Matrices",
-        "topic": "2×2 Determinant",
-        "formula": "|A| = ad - bc   for A = [[a, b], [c, d]]",
-        "rule": "Matrix is invertible only when |A| ≠ 0.",
-        "trap": "Swap a, d and negate b, c for adj(A).",
-        "conf": "yellow"
-      },
-      {
         "id": "frm_sici_1",
         "chapter": "SI & CI",
         "topic": "Simple Interest rate",
@@ -41,6 +32,15 @@
         "rule": "If money doubles in T years at SI, then R = 100 / T.",
         "trap": "For CI doubling, use (1 + R/100)ᵀ = 2.",
         "conf": "green"
+      },
+      {
+        "id": "frm_mat_1",
+        "chapter": "Matrices",
+        "topic": "2×2 Determinant",
+        "formula": "|A| = ad - bc   for A = [[a, b], [c, d]]",
+        "rule": "Matrix is invertible only when |A| ≠ 0.",
+        "trap": "Swap a, d and negate b, c for adj(A).",
+        "conf": "yellow"
       },
       {
         "id": "frm_1798324881874",

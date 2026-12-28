@@ -4,7 +4,7 @@
       {
         "id": "tip_alg_1",
         "chapter": "Algebra",
-        "conf": "green",
+        "conf": "red",
         "topic": "x + 1/x = √3 power-6 rule",
         "rule": "If $x + \\dfrac{1}{x} = \\sqrt{3}$, then $x^6 = -1$ (so $x^6 + 1 = 0$). Pairs of terms whose powers differ by 6 cancel to 0.",
         "trap": "If x + 1/x = 1, then x³ = -1 (not x⁶)."

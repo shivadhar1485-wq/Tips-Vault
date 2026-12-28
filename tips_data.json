@@ -4,10 +4,10 @@
       {
         "id": "tip_alg_1",
         "chapter": "Algebra",
+        "conf": "yellow",
         "topic": "x + 1/x = √3 power-6 rule",
-        "rule": "If x + 1/x = √3, then x⁶ = -1 (so x⁶ + 1 = 0). Pairs of terms whose powers differ by 6 cancel to 0.",
-        "trap": "If x + 1/x = 1, then x³ = -1 (not x⁶).",
-        "conf": "yellow"
+        "rule": "If $x + \\dfrac{1}{x} = \\sqrt{3}$, then $x^6 = -1$ (so $x^6 + 1 = 0$). Pairs of terms whose powers differ by 6 cancel to 0.",
+        "trap": "If x + 1/x = 1, then x³ = -1 (not x⁶)."
       },
       {
         "id": "tip_ratio_1",
